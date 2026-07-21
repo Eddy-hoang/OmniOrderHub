@@ -40,14 +40,6 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
         >
           <Menu size={20} />
         </button>
-        <div className="flex items-center gap-2">
-          <span className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-lg">
-            V
-          </span>
-          <span className="font-bold text-lg text-primary tracking-wide hidden sm:inline-block">
-            VUA TINH DẦU <span className="text-secondary">OMS</span>
-          </span>
-        </div>
       </div>
       
       <div className="flex items-center gap-4">
