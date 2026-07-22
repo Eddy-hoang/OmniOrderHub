@@ -1,9 +1,9 @@
-package com.intern.omniorderhub.service;
+package com.intern.omniorderhub.domain.product.service;
 
-import com.intern.omniorderhub.dto.ProductRequest;
-import com.intern.omniorderhub.dto.ProductResponse;
-import com.intern.omniorderhub.entity.Product;
-import com.intern.omniorderhub.repository.ProductRepository;
+import com.intern.omniorderhub.domain.product.dto.ProductRequest;
+import com.intern.omniorderhub.domain.product.dto.ProductResponse;
+import com.intern.omniorderhub.domain.product.entity.Product;
+import com.intern.omniorderhub.domain.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -21,13 +21,13 @@ public class ProductService {
 
     private final ProductRepository productRepository;
 
-    // 1. Tạo sản phẩm mới
+    // 1. TÃ¡ÂºÂ¡o sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m mÃ¡Â»â€ºi
     public ProductResponse createProduct(ProductRequest request) {
         log.info("Creating new product: {}", request.getName());
 
-        // Kiểm tra mã sản phẩm đã tồn tại chưa
+        // KiÃ¡Â»Æ’m tra mÃƒÂ£ sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m Ã„â€˜ÃƒÂ£ tÃ¡Â»â€œn tÃ¡ÂºÂ¡i chÃ†Â°a
         if (productRepository.existsByCode(request.getCode())) {
-            throw new RuntimeException("Mã sản phẩm đã tồn tại: " + request.getCode());
+            throw new RuntimeException("MÃƒÂ£ sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m Ã„â€˜ÃƒÂ£ tÃ¡Â»â€œn tÃ¡ÂºÂ¡i: " + request.getCode());
         }
 
         Product product = Product.builder()
@@ -43,9 +43,9 @@ public class ProductService {
         return mapToResponse(saved);
     }
 
-    // 2. Lấy danh sách sản phẩm (phân trang, tìm kiếm)
+    // 2. LÃ¡ÂºÂ¥y danh sÃƒÂ¡ch sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m (phÃƒÂ¢n trang, tÃƒÂ¬m kiÃ¡ÂºÂ¿m)
     public Page<ProductResponse> getProducts(String search, Pageable pageable) {
-        log.debug("📋 Getting products with search: {}", search);
+        log.debug("Ã°Å¸â€œâ€¹ Getting products with search: {}", search);
 
         Page<Product> products;
 
@@ -59,27 +59,27 @@ public class ProductService {
         return products.map(this::mapToResponse);
     }
 
-    // 3. Lấy chi tiết sản phẩm
+    // 3. LÃ¡ÂºÂ¥y chi tiÃ¡ÂºÂ¿t sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m
     public ProductResponse getProductById(UUID id) {
         log.debug("Getting product: {}", id);
 
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Không tìm thấy sản phẩm"));
+                .orElseThrow(() -> new RuntimeException("KhÃƒÂ´ng tÃƒÂ¬m thÃ¡ÂºÂ¥y sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m"));
 
         return mapToResponse(product);
     }
 
-    // 4. Cập nhật sản phẩm
+    // 4. CÃ¡ÂºÂ­p nhÃ¡ÂºÂ­t sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m
     public ProductResponse updateProduct(UUID id, ProductRequest request) {
         log.info("Updating product: {}", id);
 
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Không tìm thấy sản phẩm"));
+                .orElseThrow(() -> new RuntimeException("KhÃƒÂ´ng tÃƒÂ¬m thÃ¡ÂºÂ¥y sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m"));
 
-        // Kiểm tra mã sản phẩm (nếu thay đổi)
+        // KiÃ¡Â»Æ’m tra mÃƒÂ£ sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m (nÃ¡ÂºÂ¿u thay Ã„â€˜Ã¡Â»â€¢i)
         if (!product.getCode().equals(request.getCode()) &&
                 productRepository.existsByCode(request.getCode())) {
-            throw new RuntimeException("Mã sản phẩm đã tồn tại: " + request.getCode());
+            throw new RuntimeException("MÃƒÂ£ sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m Ã„â€˜ÃƒÂ£ tÃ¡Â»â€œn tÃ¡ÂºÂ¡i: " + request.getCode());
         }
 
         product.setName(request.getName());
@@ -93,24 +93,24 @@ public class ProductService {
         return mapToResponse(updated);
     }
 
-    // 5. Xóa sản phẩm
+    // 5. XÃƒÂ³a sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m
     public void deleteProduct(UUID id) {
-        log.info("🗑Deleting product: {}", id);
+        log.info("Ã°Å¸â€”â€˜Deleting product: {}", id);
 
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Không tìm thấy sản phẩm"));
+                .orElseThrow(() -> new RuntimeException("KhÃƒÂ´ng tÃƒÂ¬m thÃ¡ÂºÂ¥y sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m"));
 
-        // Kiểm tra xem sản phẩm đã có trong đơn hàng nào chưa
-        // (Có thể check ở OrderItemRepository)
-        // Nếu có thể bỏ qua hoặc ném lỗi
+        // KiÃ¡Â»Æ’m tra xem sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m Ã„â€˜ÃƒÂ£ cÃƒÂ³ trong Ã„â€˜Ã†Â¡n hÃƒÂ ng nÃƒÂ o chÃ†Â°a
+        // (CÃƒÂ³ thÃ¡Â»Æ’ check Ã¡Â»Å¸ OrderItemRepository)
+        // NÃ¡ÂºÂ¿u cÃƒÂ³ thÃ¡Â»Æ’ bÃ¡Â»Â qua hoÃ¡ÂºÂ·c nÃƒÂ©m lÃ¡Â»â€”i
 
         productRepository.delete(product);
         log.info("Product deleted: {}", id);
     }
 
-    // 6. Lấy danh sách sản phẩm sắp hết hàng
+    // 6. LÃ¡ÂºÂ¥y danh sÃƒÂ¡ch sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m sÃ¡ÂºÂ¯p hÃ¡ÂºÂ¿t hÃƒÂ ng
     public List<ProductResponse> getLowStockProducts(Integer threshold) {
-        log.info("⚠️ Getting low stock products (threshold: {})", threshold);
+        log.info("Ã¢Å¡Â Ã¯Â¸Â Getting low stock products (threshold: {})", threshold);
 
         List<Product> products = productRepository.findByStockQuantityLessThan(
                 threshold != null ? threshold : 10);
@@ -120,7 +120,7 @@ public class ProductService {
                 .collect(Collectors.toList());
     }
 
-    // 7. Map Entity → Response DTO
+    // 7. Map Entity Ã¢â€ â€™ Response DTO
     private ProductResponse mapToResponse(Product product) {
         return ProductResponse.builder()
                 .id(product.getId())

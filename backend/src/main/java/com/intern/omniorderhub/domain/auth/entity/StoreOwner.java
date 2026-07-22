@@ -1,4 +1,4 @@
-package com.intern.omniorderhub.entity;
+package com.intern.omniorderhub.domain.auth.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

@@ -1,12 +1,12 @@
-package com.intern.omniorderhub.enums;
+package com.intern.omniorderhub.domain.shared.enums;
 
 public enum OrderStatus {
-    PENDING("Chờ xác nhận"),
-    CONFIRMED("Đã xác nhận"),
-    PACKING("Đang đóng gói"),
-    SHIPPING("Đang giao hàng"),
-    COMPLETED("Hoàn thành"),
-    CANCELLED("Đã hủy");
+    PENDING("ChÃ¡Â»Â xÃƒÂ¡c nhÃ¡ÂºÂ­n"),
+    CONFIRMED("Ã„ÂÃƒÂ£ xÃƒÂ¡c nhÃ¡ÂºÂ­n"),
+    PACKING("Ã„Âang Ã„â€˜ÃƒÂ³ng gÃƒÂ³i"),
+    SHIPPING("Ã„Âang giao hÃƒÂ ng"),
+    COMPLETED("HoÃƒÂ n thÃƒÂ nh"),
+    CANCELLED("Ã„ÂÃƒÂ£ hÃ¡Â»Â§y");
 
     private final String displayName;
 

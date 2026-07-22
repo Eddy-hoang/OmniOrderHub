@@ -1,8 +1,8 @@
-package com.intern.omniorderhub.controller;
+package com.intern.omniorderhub.domain.order.controller;
 
-import com.intern.omniorderhub.dto.OrderRequest;
-import com.intern.omniorderhub.dto.OrderResponse;
-import com.intern.omniorderhub.service.OrderService;
+import com.intern.omniorderhub.domain.order.dto.OrderRequest;
+import com.intern.omniorderhub.domain.order.dto.OrderResponse;
+import com.intern.omniorderhub.domain.order.service.OrderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,7 +24,7 @@ public class OrderController {
 
     private final OrderService orderService;
 
-    // 1. GET /api/orders - Lấy danh sách đơn hàng
+    // 1. GET /api/orders - LÃ¡ÂºÂ¥y danh sÃƒÂ¡ch Ã„â€˜Ã†Â¡n hÃƒÂ ng
     @GetMapping
     public ResponseEntity<Page<OrderResponse>> getOrders(
             @RequestParam(required = false) String search,
@@ -42,7 +42,7 @@ public class OrderController {
         return ResponseEntity.ok(orders);
     }
 
-    // 2. GET /api/orders/{id} - Lấy chi tiết đơn hàng
+    // 2. GET /api/orders/{id} - LÃ¡ÂºÂ¥y chi tiÃ¡ÂºÂ¿t Ã„â€˜Ã†Â¡n hÃƒÂ ng
     @GetMapping("/{id}")
     public ResponseEntity<OrderResponse> getOrderById(@PathVariable UUID id) {
         log.info("Getting order detail: {}", id);
@@ -50,7 +50,7 @@ public class OrderController {
         return ResponseEntity.ok(order);
     }
 
-    // 3. POST /api/orders - Tạo đơn hàng mới
+    // 3. POST /api/orders - TÃ¡ÂºÂ¡o Ã„â€˜Ã†Â¡n hÃƒÂ ng mÃ¡Â»â€ºi
     @PostMapping
     public ResponseEntity<OrderResponse> createOrder(@Valid @RequestBody OrderRequest request) {
         log.info("Creating new order...");
@@ -58,7 +58,7 @@ public class OrderController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    // 4. PUT /api/orders/{id}/status - Cập nhật trạng thái
+    // 4. PUT /api/orders/{id}/status - CÃ¡ÂºÂ­p nhÃ¡ÂºÂ­t trÃ¡ÂºÂ¡ng thÃƒÂ¡i
     @PutMapping("/{id}/status")
     public ResponseEntity<OrderResponse> updateOrderStatus(
             @PathVariable UUID id,
@@ -69,10 +69,10 @@ public class OrderController {
         return ResponseEntity.ok(response);
     }
 
-    // 5. DELETE /api/orders/{id} - Xóa/Hủy đơn hàng
+    // 5. DELETE /api/orders/{id} - XÃƒÂ³a/HÃ¡Â»Â§y Ã„â€˜Ã†Â¡n hÃƒÂ ng
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteOrder(@PathVariable UUID id) {
-        log.info("🗑️ Deleting order: {}", id);
+        log.info("Ã°Å¸â€”â€˜Ã¯Â¸Â Deleting order: {}", id);
         orderService.deleteOrder(id);
         return ResponseEntity.noContent().build();
     }

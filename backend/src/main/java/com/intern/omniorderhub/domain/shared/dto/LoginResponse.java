@@ -1,4 +1,4 @@
-package com.intern.omniorderhub.dto;
+package com.intern.omniorderhub.domain.shared.dto;
 
 import lombok.Builder;
 import lombok.Data;

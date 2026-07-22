@@ -1,7 +1,7 @@
-package com.intern.omniorderhub.dto;
+package com.intern.omniorderhub.domain.order.dto;
 
-import com.intern.omniorderhub.enums.OrderStatus;
-import com.intern.omniorderhub.enums.SalesChannel;
+import com.intern.omniorderhub.domain.shared.enums.OrderStatus;
+import com.intern.omniorderhub.domain.shared.enums.SalesChannel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

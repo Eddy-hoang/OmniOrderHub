@@ -1,11 +1,11 @@
-package com.intern.omniorderhub.enums;
+package com.intern.omniorderhub.domain.shared.enums;
 
 public enum SalesChannel {
     WEBSITE("Website"),
     SHOPEE("Shopee"),
     FACEBOOK("Facebook"),
     TIKTOK("TikTok"),
-    OTHER("Khác");
+    OTHER("KhÃƒÂ¡c");
 
     private final String displayName;
 

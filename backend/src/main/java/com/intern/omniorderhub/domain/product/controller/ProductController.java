@@ -1,8 +1,8 @@
-package com.intern.omniorderhub.controller;
+package com.intern.omniorderhub.domain.product.controller;
 
-import com.intern.omniorderhub.dto.ProductRequest;
-import com.intern.omniorderhub.dto.ProductResponse;
-import com.intern.omniorderhub.service.ProductService;
+import com.intern.omniorderhub.domain.product.dto.ProductRequest;
+import com.intern.omniorderhub.domain.product.dto.ProductResponse;
+import com.intern.omniorderhub.domain.product.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

@@ -1,7 +1,8 @@
-package com.intern.omniorderhub.entity;
+package com.intern.omniorderhub.domain.order.entity;
 
-import com.intern.omniorderhub.enums.OrderStatus;
-import com.intern.omniorderhub.enums.SalesChannel;
+import com.intern.omniorderhub.domain.customer.entity.Customer;
+import com.intern.omniorderhub.domain.shared.enums.OrderStatus;
+import com.intern.omniorderhub.domain.shared.enums.SalesChannel;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;

@@ -1,4 +1,4 @@
-package com.intern.omniorderhub.dto;
+package com.intern.omniorderhub.domain.customer.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -20,4 +20,4 @@ public class CustomerResponse {
     private String address;
     private LocalDateTime createdAt;
 }
-//DTO trả về client, bao gồm id và thời gian tạo.
+//DTO trÃ¡ÂºÂ£ vÃ¡Â»Â client, bao gÃ¡Â»â€œm id vÃƒÂ  thÃ¡Â»Âi gian tÃ¡ÂºÂ¡o.

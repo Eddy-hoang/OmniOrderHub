@@ -1,6 +1,6 @@
-package com.intern.omniorderhub.repository;
+package com.intern.omniorderhub.domain.product.repository;
 
-import com.intern.omniorderhub.entity.Product;
+import com.intern.omniorderhub.domain.product.entity.Product;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,6 +18,8 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
     List<Product> findByStockQuantityLessThan(Integer threshold);
 
     boolean existsByCode(String code);
+
+    java.util.Optional<Product> findByCode(String code);
 
     @Query("""
         SELECT p.id, p.name, SUM(oi.quantity) as totalSold 

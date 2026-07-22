@@ -1,5 +1,6 @@
-package com.intern.omniorderhub.entity;
+package com.intern.omniorderhub.domain.order.entity;
 
+import com.intern.omniorderhub.domain.product.entity.Product;
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;

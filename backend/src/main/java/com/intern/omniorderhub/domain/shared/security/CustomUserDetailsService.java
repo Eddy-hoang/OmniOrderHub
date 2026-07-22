@@ -1,7 +1,7 @@
-package com.intern.omniorderhub.security;
+package com.intern.omniorderhub.domain.shared.security;
 
-import com.intern.omniorderhub.entity.StoreOwner;
-import com.intern.omniorderhub.repository.StoreOwnerRepository;
+import com.intern.omniorderhub.domain.auth.entity.StoreOwner;
+import com.intern.omniorderhub.domain.auth.repository.StoreOwnerRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.userdetails.User;
@@ -29,11 +29,11 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         log.debug("User found: {}", owner.getUsername());
 
-        // Chỉ có 1 vai trò duy nhất là OWNER
+        // ChÃ¡Â»â€° cÃƒÂ³ 1 vai trÃƒÂ² duy nhÃ¡ÂºÂ¥t lÃƒÂ  OWNER
         return User.builder()
                 .username(owner.getUsername())
-                .password(owner.getPassword()) // Mật khẩu đã được BCrypt mã hóa trong DB
-                .roles("OWNER") // Spring Security tự động thêm prefix "ROLE_"
+                .password(owner.getPassword()) // MÃ¡ÂºÂ­t khÃ¡ÂºÂ©u Ã„â€˜ÃƒÂ£ Ã„â€˜Ã†Â°Ã¡Â»Â£c BCrypt mÃƒÂ£ hÃƒÂ³a trong DB
+                .roles("OWNER") // Spring Security tÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng thÃƒÂªm prefix "ROLE_"
                 .build();
     }
 }

@@ -41,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           <Menu size={20} />
         </button>
       </div>
-      
+
       <div className="flex items-center gap-4">
         {user && (
           <div className="relative" ref={dropdownRef}>
@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
               className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-surface-container transition-colors"
             >
               <div className="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-semibold text-sm">
-                {user?.fullName?.charAt(0)?.toUpperCase() ?? 'U'}
+                {user.fullName.charAt(0).toUpperCase()}
               </div>
               <div className="text-left hidden sm:block">
                 <p className="text-xs font-semibold text-slate-800 line-clamp-1">{user.fullName}</p>

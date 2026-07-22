@@ -1,12 +1,12 @@
-package com.intern.omniorderhub.service;
+package com.intern.omniorderhub.domain.dashboard.service;
 
-import com.intern.omniorderhub.dto.DashboardResponse;
-import com.intern.omniorderhub.entity.Order;
-import com.intern.omniorderhub.entity.Product;
-import com.intern.omniorderhub.enums.OrderStatus;
-import com.intern.omniorderhub.enums.SalesChannel;
-import com.intern.omniorderhub.repository.OrderRepository;
-import com.intern.omniorderhub.repository.ProductRepository;
+import com.intern.omniorderhub.domain.dashboard.dto.DashboardResponse;
+import com.intern.omniorderhub.domain.order.entity.Order;
+import com.intern.omniorderhub.domain.product.entity.Product;
+import com.intern.omniorderhub.domain.shared.enums.OrderStatus;
+import com.intern.omniorderhub.domain.shared.enums.SalesChannel;
+import com.intern.omniorderhub.domain.order.repository.OrderRepository;
+import com.intern.omniorderhub.domain.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
@@ -31,24 +31,24 @@ public class DashboardService {
     private final ProductRepository productRepository;
 
     public DashboardResponse getDashboardData() {
-        log.info("📊 Fetching dashboard data...");
+        log.info("Ã°Å¸â€œÅ  Fetching dashboard data...");
 
         LocalDateTime startOfDay = LocalDateTime.of(LocalDate.now(), LocalTime.MIN);
         LocalDateTime endOfDay = LocalDateTime.of(LocalDate.now(), LocalTime.MAX);
 
-        // 1. Thống kê tổng quan
+        // 1. ThÃ¡Â»â€˜ng kÃƒÂª tÃ¡Â»â€¢ng quan
         DashboardResponse.Stats stats = buildStats(startOfDay);
 
-        // 2. Đơn hàng theo trạng thái
+        // 2. Ã„ÂÃ†Â¡n hÃƒÂ ng theo trÃ¡ÂºÂ¡ng thÃƒÂ¡i
         List<DashboardResponse.StatusCount> ordersByStatus = buildOrdersByStatus();
 
-        // 3. Đơn hàng theo kênh
+        // 3. Ã„ÂÃ†Â¡n hÃƒÂ ng theo kÃƒÂªnh
         List<DashboardResponse.ChannelCount> ordersByChannel = buildOrdersByChannel();
 
-        // 4. 5 đơn hàng gần nhất
+        // 4. 5 Ã„â€˜Ã†Â¡n hÃƒÂ ng gÃ¡ÂºÂ§n nhÃ¡ÂºÂ¥t
         List<DashboardResponse.RecentOrder> recentOrders = buildRecentOrders();
 
-        // 5. Sản phẩm sắp hết hàng
+        // 5. SÃ¡ÂºÂ£n phÃ¡ÂºÂ©m sÃ¡ÂºÂ¯p hÃ¡ÂºÂ¿t hÃƒÂ ng
         List<DashboardResponse.LowStockProduct> lowStockProducts = buildLowStockProducts();
 
         return DashboardResponse.builder()
@@ -65,15 +65,15 @@ public class DashboardService {
     // ============================================================
 
     /**
-     * 1. Thống kê tổng quan
+     * 1. ThÃ¡Â»â€˜ng kÃƒÂª tÃ¡Â»â€¢ng quan
      */
     private DashboardResponse.Stats buildStats(LocalDateTime startOfDay) {
         Long todayOrders = orderRepository.countOrdersFromDate(startOfDay);
         BigDecimal todayRevenue = orderRepository.sumRevenueFromDate(startOfDay);
-        Long pendingOrders = orderRepository.countByStatus(OrderStatus.PENDING); // Cần thêm method
+        Long pendingOrders = orderRepository.countByStatus(OrderStatus.PENDING); // CÃ¡ÂºÂ§n thÃƒÂªm method
         Long shippingOrders = orderRepository.countByStatus(OrderStatus.SHIPPING);
         Long totalOrders = orderRepository.count();
-        BigDecimal totalRevenue = orderRepository.sumTotalRevenue(); // Cần thêm method
+        BigDecimal totalRevenue = orderRepository.sumTotalRevenue(); // CÃ¡ÂºÂ§n thÃƒÂªm method
 
         return DashboardResponse.Stats.builder()
                 .todayOrders(todayOrders != null ? todayOrders : 0L)
@@ -86,21 +86,21 @@ public class DashboardService {
     }
 
     /**
-     * 2. Phân bố đơn theo trạng thái
+     * 2. PhÃƒÂ¢n bÃ¡Â»â€˜ Ã„â€˜Ã†Â¡n theo trÃ¡ÂºÂ¡ng thÃƒÂ¡i
      */
     private List<DashboardResponse.StatusCount> buildOrdersByStatus() {
         List<Object[]> results = orderRepository.countOrdersByStatus();
         List<DashboardResponse.StatusCount> list = new ArrayList<>();
 
         for (Object[] row : results) {
-            // ✅ Lấy trực tiếp enum, không ép thành String
+            // Ã¢Å“â€¦ LÃ¡ÂºÂ¥y trÃ¡Â»Â±c tiÃ¡ÂºÂ¿p enum, khÃƒÂ´ng ÃƒÂ©p thÃƒÂ nh String
             OrderStatus status = (OrderStatus) row[0];
             Long count = (Long) row[1];
 
             list.add(DashboardResponse.StatusCount.builder()
-                    .status(status.name())          // dùng name() để lấy tên enum
+                    .status(status.name())          // dÃƒÂ¹ng name() Ã„â€˜Ã¡Â»Æ’ lÃ¡ÂºÂ¥y tÃƒÂªn enum
                     .count(count)
-                    .label(status.getDisplayName()) // đã có getDisplayName()
+                    .label(status.getDisplayName()) // Ã„â€˜ÃƒÂ£ cÃƒÂ³ getDisplayName()
                     .color(getStatusColor(status))
                     .build());
         }
@@ -108,28 +108,28 @@ public class DashboardService {
     }
 
     /**
-     * 3. Phân bố đơn theo kênh
+     * 3. PhÃƒÂ¢n bÃ¡Â»â€˜ Ã„â€˜Ã†Â¡n theo kÃƒÂªnh
      */
     private List<DashboardResponse.ChannelCount> buildOrdersByChannel() {
         List<Object[]> results = orderRepository.countOrdersByChannel();
         List<DashboardResponse.ChannelCount> list = new ArrayList<>();
 
         for (Object[] row : results) {
-            // Lấy trực tiếp enum, không ép thành String
+            // LÃ¡ÂºÂ¥y trÃ¡Â»Â±c tiÃ¡ÂºÂ¿p enum, khÃƒÂ´ng ÃƒÂ©p thÃƒÂ nh String
             SalesChannel channel = (SalesChannel) row[0];
             Long count = (Long) row[1];
 
             list.add(DashboardResponse.ChannelCount.builder()
                     .channel(channel.name())
                     .count(count)
-                    .label(channel.getDisplayName()) // đã có getDisplayName()
+                    .label(channel.getDisplayName()) // Ã„â€˜ÃƒÂ£ cÃƒÂ³ getDisplayName()
                     .build());
         }
         return list;
     }
 
     /**
-     * 4. 5 đơn hàng gần nhất
+     * 4. 5 Ã„â€˜Ã†Â¡n hÃƒÂ ng gÃ¡ÂºÂ§n nhÃ¡ÂºÂ¥t
      */
     private List<DashboardResponse.RecentOrder> buildRecentOrders() {
         Pageable pageable = PageRequest.of(0, 5);
@@ -146,7 +146,7 @@ public class DashboardService {
     }
 
     /**
-     * 5. Sản phẩm sắp hết hàng (stock < 10)
+     * 5. SÃ¡ÂºÂ£n phÃ¡ÂºÂ©m sÃ¡ÂºÂ¯p hÃ¡ÂºÂ¿t hÃƒÂ ng (stock < 10)
      */
     private List<DashboardResponse.LowStockProduct> buildLowStockProducts() {
         List<Product> products = productRepository.findByStockQuantityLessThan(10);
@@ -161,7 +161,7 @@ public class DashboardService {
     }
 
     /**
-     * Hàm phụ trợ: Lấy màu sắc cho trạng thái
+     * HÃƒÂ m phÃ¡Â»Â¥ trÃ¡Â»Â£: LÃ¡ÂºÂ¥y mÃƒÂ u sÃ¡ÂºÂ¯c cho trÃ¡ÂºÂ¡ng thÃƒÂ¡i
      */
     private String getStatusColor(OrderStatus status) {
         return switch (status) {

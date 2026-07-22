@@ -1,4 +1,4 @@
-package com.intern.omniorderhub.dto;
+package com.intern.omniorderhub.domain.dashboard.dto;
 
 import lombok.Builder;
 import lombok.Data;
@@ -19,7 +19,7 @@ public class DashboardResponse {
     private List<LowStockProduct> lowStockProducts;
 
     // ============================================================
-    // INNER CLASS: Stats (Thống kê tổng quan)
+    // INNER CLASS: Stats (ThÃ¡Â»â€˜ng kÃƒÂª tÃ¡Â»â€¢ng quan)
     // ============================================================
     @Data
     @Builder
@@ -33,18 +33,18 @@ public class DashboardResponse {
     }
 
     // ============================================================
-    // INNER CLASS: StatusCount (Đếm theo trạng thái)
+    // INNER CLASS: StatusCount (Ã„ÂÃ¡ÂºÂ¿m theo trÃ¡ÂºÂ¡ng thÃƒÂ¡i)
     // ============================================================
     @Data
     @Builder
     public static class StatusCount {
         private String status;
         private Long count;
-        private String label;   // Tên hiển thị: "Chờ xác nhận", "Đã xác nhận"...
-        private String color;   // Màu hiển thị: amber, blue, purple...
+        private String label;   // TÃƒÂªn hiÃ¡Â»Æ’n thÃ¡Â»â€¹: "ChÃ¡Â»Â xÃƒÂ¡c nhÃ¡ÂºÂ­n", "Ã„ÂÃƒÂ£ xÃƒÂ¡c nhÃ¡ÂºÂ­n"...
+        private String color;   // MÃƒÂ u hiÃ¡Â»Æ’n thÃ¡Â»â€¹: amber, blue, purple...
     }
 
-    // INNER CLASS: ChannelCount (Đếm theo kênh)
+    // INNER CLASS: ChannelCount (Ã„ÂÃ¡ÂºÂ¿m theo kÃƒÂªnh)
     @Data
     @Builder
     public static class ChannelCount {
@@ -53,7 +53,7 @@ public class DashboardResponse {
         private String label;
     }
 
-    // INNER CLASS: RecentOrder (Đơn hàng gần nhất)
+    // INNER CLASS: RecentOrder (Ã„ÂÃ†Â¡n hÃƒÂ ng gÃ¡ÂºÂ§n nhÃ¡ÂºÂ¥t)
     @Data
     @Builder
     public static class RecentOrder {
@@ -66,7 +66,7 @@ public class DashboardResponse {
     }
 
     // ============================================================
-    // INNER CLASS: LowStockProduct (Sản phẩm tồn kho thấp)
+    // INNER CLASS: LowStockProduct (SÃ¡ÂºÂ£n phÃ¡ÂºÂ©m tÃ¡Â»â€œn kho thÃ¡ÂºÂ¥p)
     // ============================================================
     @Data
     @Builder

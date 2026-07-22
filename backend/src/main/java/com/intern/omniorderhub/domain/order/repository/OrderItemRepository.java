@@ -1,6 +1,6 @@
-package com.intern.omniorderhub.repository;
+package com.intern.omniorderhub.domain.order.repository;
 
-import com.intern.omniorderhub.entity.OrderItem;
+import com.intern.omniorderhub.domain.order.entity.OrderItem;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

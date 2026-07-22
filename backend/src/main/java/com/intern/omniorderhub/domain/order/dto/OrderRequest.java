@@ -1,6 +1,6 @@
-package com.intern.omniorderhub.dto;
+package com.intern.omniorderhub.domain.order.dto;
 
-import com.intern.omniorderhub.enums.SalesChannel;
+import com.intern.omniorderhub.domain.shared.enums.SalesChannel;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -18,21 +18,21 @@ import java.util.List;
 @AllArgsConstructor
 public class OrderRequest {
 
-    @NotNull(message = "Thông tin khách hàng không được để trống")
+    @NotNull(message = "ThÃƒÂ´ng tin khÃƒÂ¡ch hÃƒÂ ng khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
     @Valid
     private CustomerInfoRequest customer;
 
-    @NotNull(message = "Danh sách sản phẩm không được để trống")
-    @Size(min = 1, message = "Phải có ít nhất 1 sản phẩm")
+    @NotNull(message = "Danh sÃƒÂ¡ch sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
+    @Size(min = 1, message = "PhÃ¡ÂºÂ£i cÃƒÂ³ ÃƒÂ­t nhÃ¡ÂºÂ¥t 1 sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m")
     @Valid
     private List<OrderItemRequest> items;
 
-    @NotBlank(message = "Địa chỉ giao hàng không được để trống")
+    @NotBlank(message = "Ã„ÂÃ¡Â»â€¹a chÃ¡Â»â€° giao hÃƒÂ ng khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
     private String shippingAddress;
 
     private String note;
 
-    @NotNull(message = "Kênh bán hàng không được để trống")
+    @NotNull(message = "KÃƒÂªnh bÃƒÂ¡n hÃƒÂ ng khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
     private SalesChannel salesChannel;
 
     // ============================================================
@@ -43,11 +43,11 @@ public class OrderRequest {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class CustomerInfoRequest {
-        @NotBlank(message = "Tên khách hàng không được để trống")
+        @NotBlank(message = "TÃƒÂªn khÃƒÂ¡ch hÃƒÂ ng khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
         private String name;
 
-        @NotBlank(message = "Số điện thoại không được để trống")
-        @Size(min = 10, max = 11, message = "Số điện thoại phải có 10-11 chữ số")
+        @NotBlank(message = "SÃ¡Â»â€˜ Ã„â€˜iÃ¡Â»â€¡n thoÃ¡ÂºÂ¡i khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
+        @Size(min = 10, max = 11, message = "SÃ¡Â»â€˜ Ã„â€˜iÃ¡Â»â€¡n thoÃ¡ÂºÂ¡i phÃ¡ÂºÂ£i cÃƒÂ³ 10-11 chÃ¡Â»Â¯ sÃ¡Â»â€˜")
         private String phone;
 
         private String email;
@@ -63,10 +63,10 @@ public class OrderRequest {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class OrderItemRequest {
-        @NotNull(message = "ID sản phẩm không được để trống")
-        private String productId;  // UUID dạng String
+        @NotNull(message = "ID sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
+        private String productId;  // UUID dÃ¡ÂºÂ¡ng String
 
-        @NotNull(message = "Số lượng không được để trống")
+        @NotNull(message = "SÃ¡Â»â€˜ lÃ†Â°Ã¡Â»Â£ng khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
         private Integer quantity;
     }
 }

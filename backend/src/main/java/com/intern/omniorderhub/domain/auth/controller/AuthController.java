@@ -1,10 +1,10 @@
-package com.intern.omniorderhub.controller;
+package com.intern.omniorderhub.domain.auth.controller;
 
-import com.intern.omniorderhub.dto.LoginRequest;
-import com.intern.omniorderhub.dto.LoginResponse;
-import com.intern.omniorderhub.entity.StoreOwner;
-import com.intern.omniorderhub.repository.StoreOwnerRepository;
-import com.intern.omniorderhub.security.JwtTokenProvider;
+import com.intern.omniorderhub.domain.shared.dto.LoginRequest;
+import com.intern.omniorderhub.domain.shared.dto.LoginResponse;
+import com.intern.omniorderhub.domain.auth.entity.StoreOwner;
+import com.intern.omniorderhub.domain.auth.repository.StoreOwnerRepository;
+import com.intern.omniorderhub.domain.shared.security.JwtTokenProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -31,7 +31,7 @@ public class AuthController {
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
         log.info("Login attempt for user: {}", request.getUsername());
 
-        // 1. Xác thực username và password
+        // 1. XÃƒÂ¡c thÃ¡Â»Â±c username vÃƒÂ  password
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.getUsername(),
@@ -39,17 +39,17 @@ public class AuthController {
                 )
         );
 
-        // 2. Đặt authentication vào SecurityContext
+        // 2. Ã„ÂÃ¡ÂºÂ·t authentication vÃƒÂ o SecurityContext
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        // 3. Tạo JWT token
+        // 3. TÃ¡ÂºÂ¡o JWT token
         String token = tokenProvider.generateToken(request.getUsername());
 
-        // 4. Lấy thông tin user từ database
+        // 4. LÃ¡ÂºÂ¥y thÃƒÂ´ng tin user tÃ¡Â»Â« database
         StoreOwner owner = storeOwnerRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // 5. Xây dựng response
+        // 5. XÃƒÂ¢y dÃ¡Â»Â±ng response
         LoginResponse response = LoginResponse.builder()
                 .token(token)
                 .username(owner.getUsername())

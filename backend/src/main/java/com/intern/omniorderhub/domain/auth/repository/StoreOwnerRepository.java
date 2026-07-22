@@ -1,6 +1,6 @@
-package com.intern.omniorderhub.repository;
+package com.intern.omniorderhub.domain.auth.repository;
 
-import com.intern.omniorderhub.entity.StoreOwner;
+import com.intern.omniorderhub.domain.auth.entity.StoreOwner;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

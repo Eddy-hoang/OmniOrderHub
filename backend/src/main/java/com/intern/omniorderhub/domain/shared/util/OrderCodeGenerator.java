@@ -1,4 +1,4 @@
-package com.intern.omniorderhub.util;
+package com.intern.omniorderhub.domain.shared.util;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;

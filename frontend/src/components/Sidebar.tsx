@@ -52,10 +52,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         <div className="h-16 px-6 items-center border-b border-outline-variant hidden md:flex">
           <div className="flex items-center gap-2">
             <span className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-lg">
-              V
+              O
             </span>
             <span className="font-bold text-lg text-primary tracking-wide">
-              VUA TINH DẦU <span className="text-secondary">OMS</span>
+              OmniOrderHub <span className="text-secondary"></span>
             </span>
           </div>
         </div>

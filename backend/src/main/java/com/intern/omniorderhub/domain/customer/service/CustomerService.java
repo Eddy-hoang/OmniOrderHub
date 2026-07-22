@@ -1,9 +1,9 @@
-package com.intern.omniorderhub.service;
+package com.intern.omniorderhub.domain.customer.service;
 
-import com.intern.omniorderhub.dto.CustomerRequest;
-import com.intern.omniorderhub.dto.CustomerResponse;
-import com.intern.omniorderhub.entity.Customer;
-import com.intern.omniorderhub.repository.CustomerRepository;
+import com.intern.omniorderhub.domain.customer.dto.CustomerRequest;
+import com.intern.omniorderhub.domain.customer.dto.CustomerResponse;
+import com.intern.omniorderhub.domain.customer.entity.Customer;
+import com.intern.omniorderhub.domain.customer.repository.CustomerRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,9 +22,9 @@ public class CustomerService {
     @Transactional
     public CustomerResponse createCustomer(CustomerRequest request){
         log.info("Create customer with phone: {}", request.getPhone());
-        //kiểm tra số điện thoại đã có chưa
+        //kiÃ¡Â»Æ’m tra sÃ¡Â»â€˜ Ã„â€˜iÃ¡Â»â€¡n thoÃ¡ÂºÂ¡i Ã„â€˜ÃƒÂ£ cÃƒÂ³ chÃ†Â°a
         if(customerRepository.existsByPhone(request.getPhone())){
-            throw new RuntimeException("Số điện thoại đã được sử dụng");
+            throw new RuntimeException("SÃ¡Â»â€˜ Ã„â€˜iÃ¡Â»â€¡n thoÃ¡ÂºÂ¡i Ã„â€˜ÃƒÂ£ Ã„â€˜Ã†Â°Ã¡Â»Â£c sÃ¡Â»Â­ dÃ¡Â»Â¥ng");
         }
 
         Customer customer = Customer.builder()
@@ -42,11 +42,11 @@ public class CustomerService {
     public CustomerResponse updateCustomer(UUID id, CustomerRequest request){
         log.info("Updating customer: {}", id);
         Customer customer = customerRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Khách hàng không tồn tại"));
-        // Nếu đổi số điện thoại, kiểm tra trùng
+                .orElseThrow(()->new RuntimeException("KhÃƒÂ¡ch hÃƒÂ ng khÃƒÂ´ng tÃ¡Â»â€œn tÃ¡ÂºÂ¡i"));
+        // NÃ¡ÂºÂ¿u Ã„â€˜Ã¡Â»â€¢i sÃ¡Â»â€˜ Ã„â€˜iÃ¡Â»â€¡n thoÃ¡ÂºÂ¡i, kiÃ¡Â»Æ’m tra trÃƒÂ¹ng
         if (!customer.getPhone().equals(request.getPhone()) &&
                 customerRepository.existsByPhone(request.getPhone())) {
-            throw new RuntimeException("Số điện thoại đã được sử dụng");
+            throw new RuntimeException("SÃ¡Â»â€˜ Ã„â€˜iÃ¡Â»â€¡n thoÃ¡ÂºÂ¡i Ã„â€˜ÃƒÂ£ Ã„â€˜Ã†Â°Ã¡Â»Â£c sÃ¡Â»Â­ dÃ¡Â»Â¥ng");
         }
         customer.setName(request.getName());
         customer.setPhone(request.getPhone());
@@ -57,7 +57,7 @@ public class CustomerService {
         return mapToResponse(updated);
     }
 
-    // Lấy tất cả khách hàng (có phân trang, tìm kiếm)
+    // LÃ¡ÂºÂ¥y tÃ¡ÂºÂ¥t cÃ¡ÂºÂ£ khÃƒÂ¡ch hÃƒÂ ng (cÃƒÂ³ phÃƒÂ¢n trang, tÃƒÂ¬m kiÃ¡ÂºÂ¿m)
     public Page<CustomerResponse> getCustomers(String search, Pageable pageable) {
         log.info("Fetching customers with search: {}", search);
         Page<Customer> customers;
@@ -69,10 +69,10 @@ public class CustomerService {
         return customers.map(this::mapToResponse);
     }
 
-    // Lấy khách hàng theo ID
+    // LÃ¡ÂºÂ¥y khÃƒÂ¡ch hÃƒÂ ng theo ID
     public CustomerResponse getCustomerById(UUID id) {
         Customer customer = customerRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Khách hàng không tồn tại"));
+                .orElseThrow(() -> new RuntimeException("KhÃƒÂ¡ch hÃƒÂ ng khÃƒÂ´ng tÃ¡Â»â€œn tÃ¡ÂºÂ¡i"));
         return mapToResponse(customer);
     }
 
@@ -80,7 +80,7 @@ public class CustomerService {
     public void deleteCustomer(UUID id) {
         log.info("Deleting customer: {}", id);
         if (!customerRepository.existsById(id)) {
-            throw new RuntimeException("Khách hàng không tồn tại");
+            throw new RuntimeException("KhÃƒÂ¡ch hÃƒÂ ng khÃƒÂ´ng tÃ¡Â»â€œn tÃ¡ÂºÂ¡i");
         }
         customerRepository.deleteById(id);
     }

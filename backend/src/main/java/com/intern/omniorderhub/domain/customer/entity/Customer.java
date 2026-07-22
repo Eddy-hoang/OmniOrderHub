@@ -1,4 +1,4 @@
-package com.intern.omniorderhub.entity;
+package com.intern.omniorderhub.domain.customer.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

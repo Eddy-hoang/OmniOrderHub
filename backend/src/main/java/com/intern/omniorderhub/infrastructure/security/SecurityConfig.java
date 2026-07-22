@@ -1,6 +1,6 @@
-package com.intern.omniorderhub.config;
+package com.intern.omniorderhub.infrastructure.security;
 
-import com.intern.omniorderhub.security.CustomUserDetailsService;
+import com.intern.omniorderhub.domain.shared.security.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,24 +30,24 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                // 1. CORS - Cho phép Frontend gọi API (nếu dùng CorsConfig riêng)
+                // 1. CORS - Cho phÃƒÂ©p Frontend gÃ¡Â»Âi API (nÃ¡ÂºÂ¿u dÃƒÂ¹ng CorsConfig riÃƒÂªng)
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
-                // 2. Tắt CSRF - Vì API stateless, không lưu session
+                // 2. TÃ¡ÂºÂ¯t CSRF - VÃƒÂ¬ API stateless, khÃƒÂ´ng lÃ†Â°u session
                 .csrf(csrf -> csrf.disable())
 
-                // 3. Không lưu session (Stateless)
+                // 3. KhÃƒÂ´ng lÃ†Â°u session (Stateless)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
-                // 4. Phân quyền
+                // 4. PhÃƒÂ¢n quyÃ¡Â»Ân
                 .authorizeHttpRequests(auth -> auth
-                        // API /auth/login được phép truy cập không cần token
+                        // API /auth/login Ã„â€˜Ã†Â°Ã¡Â»Â£c phÃƒÂ©p truy cÃ¡ÂºÂ­p khÃƒÂ´ng cÃ¡ÂºÂ§n token
                         .requestMatchers("/auth/login").permitAll()
-                        // Tất cả API còn lại (ví dụ /orders, /products) phải có token
+                        // TÃ¡ÂºÂ¥t cÃ¡ÂºÂ£ API cÃƒÂ²n lÃ¡ÂºÂ¡i (vÃƒÂ­ dÃ¡Â»Â¥ /orders, /products) phÃ¡ÂºÂ£i cÃƒÂ³ token
                         .anyRequest().authenticated()
                 )
 
-                // 5. Đăng ký JwtAuthenticationFilter TRƯỚC filter mặc định của Spring
+                // 5. Ã„ÂÃ„Æ’ng kÃƒÂ½ JwtAuthenticationFilter TRÃ†Â¯Ã¡Â»Å¡C filter mÃ¡ÂºÂ·c Ã„â€˜Ã¡Â»â€¹nh cÃ¡Â»Â§a Spring
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
@@ -64,7 +64,7 @@ public class SecurityConfig {
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
-        config.setMaxAge(3600L); // Cache preflight trong 1 giờ
+        config.setMaxAge(3600L); // Cache preflight trong 1 giÃ¡Â»Â
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);

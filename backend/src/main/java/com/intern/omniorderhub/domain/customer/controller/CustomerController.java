@@ -1,8 +1,8 @@
-package com.intern.omniorderhub.controller;
+package com.intern.omniorderhub.domain.customer.controller;
 
-import com.intern.omniorderhub.dto.CustomerRequest;
-import com.intern.omniorderhub.dto.CustomerResponse;
-import com.intern.omniorderhub.service.CustomerService;
+import com.intern.omniorderhub.domain.customer.dto.CustomerRequest;
+import com.intern.omniorderhub.domain.customer.dto.CustomerResponse;
+import com.intern.omniorderhub.domain.customer.service.CustomerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

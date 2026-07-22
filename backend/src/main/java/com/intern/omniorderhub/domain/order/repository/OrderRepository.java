@@ -1,8 +1,8 @@
-package com.intern.omniorderhub.repository;
+package com.intern.omniorderhub.domain.order.repository;
 
-import com.intern.omniorderhub.entity.Order;
-import com.intern.omniorderhub.enums.OrderStatus;
-import com.intern.omniorderhub.enums.SalesChannel;
+import com.intern.omniorderhub.domain.order.entity.Order;
+import com.intern.omniorderhub.domain.shared.enums.OrderStatus;
+import com.intern.omniorderhub.domain.shared.enums.SalesChannel;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

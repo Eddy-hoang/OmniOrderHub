@@ -1,6 +1,6 @@
-package com.intern.omniorderhub.repository;
+package com.intern.omniorderhub.domain.customer.repository;
 
-import com.intern.omniorderhub.entity.Customer;
+import com.intern.omniorderhub.domain.customer.entity.Customer;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

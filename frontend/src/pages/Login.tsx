@@ -53,10 +53,10 @@ export const Login: React.FC = () => {
       <div className="w-full max-w-md bg-surface-container-lowest p-8 rounded-lg shadow-md border border-outline-variant">
         <div className="text-center mb-8">
           <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-white font-bold text-2xl mx-auto mb-3 shadow-md">
-            V
+            O
           </div>
           <h1 className="text-display-lg text-primary tracking-wide">
-            VUA TINH DẦU <span className="text-secondary font-bold">OMS</span>
+            OmniOrderHub
           </h1>
           <p className="text-sm text-slate-500 mt-2 font-medium">Hệ Thống Quản Lý Đơn Hàng Doanh Nghiệp</p>
         </div>
@@ -122,7 +122,7 @@ export const Login: React.FC = () => {
         </form>
 
         <div className="text-center mt-8 pt-6 border-t border-outline-variant">
-          <p className="text-[11px] text-slate-400">Vua Tinh Dau OMS v1.0.0 — Bản quyền thuộc về Vua Tinh Dầu</p>
+          <p className="text-[11px] text-slate-400">v1.0.0</p>
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
-package com.intern.omniorderhub.controller;
+package com.intern.omniorderhub.domain.dashboard.controller;
 
-import com.intern.omniorderhub.dto.DashboardResponse;
-import com.intern.omniorderhub.service.DashboardService;
+import com.intern.omniorderhub.domain.dashboard.dto.DashboardResponse;
+import com.intern.omniorderhub.domain.dashboard.service.DashboardService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;

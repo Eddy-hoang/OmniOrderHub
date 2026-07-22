@@ -1,6 +1,6 @@
-package com.intern.omniorderhub.config;
+package com.intern.omniorderhub.infrastructure.security;
 
-import com.intern.omniorderhub.security.JwtTokenProvider;
+import com.intern.omniorderhub.domain.shared.security.JwtTokenProvider;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -32,18 +32,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         try {
-            // 1. Lấy token từ header Authorization
+            // 1. LÃ¡ÂºÂ¥y token tÃ¡Â»Â« header Authorization
             String token = getTokenFromRequest(request);
 
-            // 2. Nếu có token và hợp lệ
+            // 2. NÃ¡ÂºÂ¿u cÃƒÂ³ token vÃƒÂ  hÃ¡Â»Â£p lÃ¡Â»â€¡
             if (token != null && tokenProvider.validateToken(token)) {
-                // 3. Lấy username từ token
+                // 3. LÃ¡ÂºÂ¥y username tÃ¡Â»Â« token
                 String username = tokenProvider.getUsernameFromToken(token);
 
-                // 4. Tải thông tin user
+                // 4. TÃ¡ÂºÂ£i thÃƒÂ´ng tin user
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
-                // 5. Tạo authentication object
+                // 5. TÃ¡ÂºÂ¡o authentication object
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
                                 userDetails,
@@ -52,7 +52,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         );
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
-                // 6. Đặt authentication vào SecurityContext
+                // 6. Ã„ÂÃ¡ÂºÂ·t authentication vÃƒÂ o SecurityContext
                 SecurityContextHolder.getContext().setAuthentication(authentication);
 
                 log.debug("Authenticated user: {}", username);
@@ -65,7 +65,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     /**
-     * Lấy JWT token từ header Authorization
+     * LÃ¡ÂºÂ¥y JWT token tÃ¡Â»Â« header Authorization
      * Format: "Bearer <token>"
      */
     private String getTokenFromRequest(HttpServletRequest request) {

@@ -1,4 +1,4 @@
-package com.intern.omniorderhub.dto;
+package com.intern.omniorderhub.domain.product.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -12,17 +12,17 @@ import java.math.BigDecimal;
 @Builder
 public class ProductRequest {
 
-    @NotBlank(message = "Tên sản phẩm không được để trống")
+    @NotBlank(message = "TÃƒÂªn sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
     private String name;
 
-    @NotBlank(message = "Mã sản phẩm không được để trống")
+    @NotBlank(message = "MÃƒÂ£ sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
     private String code;
 
-    @NotNull(message = "Giá sản phẩm không được để trống")
-    @Min(value = 0, message = "Giá sản phẩm phải >= 0")
+    @NotNull(message = "GiÃƒÂ¡ sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m khÃƒÂ´ng Ã„â€˜Ã†Â°Ã¡Â»Â£c Ã„â€˜Ã¡Â»Æ’ trÃ¡Â»â€˜ng")
+    @Min(value = 0, message = "GiÃƒÂ¡ sÃ¡ÂºÂ£n phÃ¡ÂºÂ©m phÃ¡ÂºÂ£i >= 0")
     private BigDecimal price;
 
-    @Min(value = 0, message = "Tồn kho phải >= 0")
+    @Min(value = 0, message = "TÃ¡Â»â€œn kho phÃ¡ÂºÂ£i >= 0")
     private Integer stockQuantity;
 
     private String description;
